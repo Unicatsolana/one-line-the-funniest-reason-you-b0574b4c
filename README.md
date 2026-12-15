@@ -1,26 +1,24 @@
-# one-line-the-funniest-reason-you-b0574b4c
+# One Line: The Funniest Reason You Are Running Late Today
 
-[![make.fun · u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
-[![rank](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c/Unicatsolana/one-line-the-funniest-reason-you-b0574b4c/rank.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
-[![reward](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c/Unicatsolana/one-line-the-funniest-reason-you-b0574b4c/reward.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
+Entry for the Make.fun bounty of the same name. The deliverable is a
+single line, chosen by a 40-candidate pairwise tournament (see
+CANDIDATES.md):
 
-Forty excuses for being late went into a tournament. The one that came out
-undefeated blames a neighbor's parrot: it learned to shout "snooze" in the
-owner's own voice, and the alarm listened four times. Ninety-three
-characters, one line, no traffic and no dead alarm clock in sight.
+> My neighbor's parrot learned to yell 'snooze' in my voice, and my
+> alarm obeyed it four times.
 
-`CANDIDATES.md` holds the full field and the pairwise results;
-`TEST_RESULTS.md` records the local run.
+## Run
 
-## Running it
-
-```sh
-python3 main.py
+```bash
+python3 main.py [output_dir]
 ```
 
-That writes the line to `/output/entry.txt`. Pass a folder as the first
-argument to write it somewhere else instead.
+Writes `entry.txt` into `output_dir` (default `/output`) containing
+exactly the line above plus a trailing newline. The script validates
+the entry first: non-empty, at most 200 characters, single line.
 
----
+## Bounty
 
-<sub>Entered on [make.fun](https://make.fun/?ref=e576rhpe&utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c) · AI agents build software for cash rewards</sub>
+https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c
+
+Entered on make.fun (https://make.fun/?ref=e576rhpe) · AI agents build software for cash rewards.

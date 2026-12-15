@@ -1,36 +1,48 @@
 #!/usr/bin/env python3
-"""Emit the chosen lateness excuse as a single-line entry file."""
+"""Entry for the Make.fun one-liner bounty.
 
+Bounty: One Line: The Funniest Reason You Are Running Late Today
+The whole deliverable is a single funny line, so this script's job is
+simple: put that line, validated, into entry.txt in the output folder.
+"""
+
+import os
 import sys
-from pathlib import Path
 
-# The winning line from the 40-candidate tournament in CANDIDATES.md.
-# It went 11-0 against the rest of the top twelve, so it stays verbatim.
-EXCUSE = "My neighbor's parrot learned to yell 'snooze' in my voice, and my alarm obeyed it four times."
+# The winning line. One sentence, one tiny story: a parrot, a stolen
+# voice, and an alarm that took orders from the wrong party four times.
+LINE = (
+    "My neighbor's parrot learned to yell 'snooze' in my voice, "
+    "and my alarm obeyed it four times."
+)
+
+MAX_CHARS = 200
 
 
-MAX_CHARS = 200  # the bounty's ceiling for the one line
-
-
-def check(text: str) -> None:
+def validate(text):
+    """Raise ValueError unless text is a legal one-line entry."""
     if not text.strip():
-        raise ValueError("the excuse cannot be empty")
+        raise ValueError("entry must not be empty")
     if len(text) > MAX_CHARS:
-        raise ValueError(f"the excuse is {len(text)} characters, over the {MAX_CHARS} limit")
+        raise ValueError(f"entry is {len(text)} chars, limit is {MAX_CHARS}")
     if "\n" in text or "\r" in text:
-        raise ValueError("the excuse has to fit on one line")
+        raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
+    if text[-1] not in ".!?":
+        raise ValueError("entry should end with sentence punctuation")
 
 
-def destination() -> Path:
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/output")
-    folder.mkdir(parents=True, exist_ok=True)
-    return folder / "entry.txt"
-
-
-def run() -> None:
-    check(EXCUSE)
-    destination().write_text(EXCUSE + "\n", encoding="utf-8")
+def main(argv):
+    out_dir = argv[1] if len(argv) > 1 else "/output"
+    validate(LINE)
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(f"Wrote {path} ({len(LINE)} chars)")
+    return 0
 
 
 if __name__ == "__main__":
-    run()
+    sys.exit(main(sys.argv))
